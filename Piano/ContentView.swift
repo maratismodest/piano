@@ -364,6 +364,14 @@ struct ContentView: View {
                         .padding(.bottom, 8)
                 }
             }
+            // Black keys cast a shadow onto the white keys; a pressed key sinks,
+            // so its shadow gets shorter and softer.
+            .shadow(
+                color: key.isBlack ? .black.opacity(isPressed ? 0.25 : 0.5) : .clear,
+                radius: isPressed ? 1 : 3,
+                x: isPressed ? 0.5 : 1.5,
+                y: isPressed ? 1 : 4
+            )
             .frame(width: width, height: height)
             .accessibilityLabel(key.name)
             .accessibilityAddTraits(.isButton)
