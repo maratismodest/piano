@@ -134,10 +134,40 @@ final class PianoSynth {
         }
     }
 
+    /// Released keys that keep sounding because the sustain pedal is down, each with the
+    /// release that will stop it. The token tells a stale release apart from a newer one
+    /// after the same note was struck again.
+    private var sustainedNotes: [Int: (token: Int, release: Task<Void, Never>)] = [:]
+    private var nextSustainToken = 0
+
+    /// How long a released note keeps ringing on the pedal before it fades out.
+    /// A gentle sustain: notes blend together without piling up into a wash
+    /// (and organ notes, which never decay on their own, don't ring forever).
+    private let sustainDuration: Duration = .seconds(1.5)
+
+    /// While the sustain pedal is down, released notes keep ringing for `sustainDuration`;
+    /// lifting it stops them at once.
+    /// Handled here rather than with MIDI CC 64 so it works for the built-in synthesizer too.
+    var isSustainOn = false {
+        didSet {
+            guard !isSustainOn else { return }
+            for (note, sustained) in sustainedNotes {
+                sustained.release.cancel()
+                stopNote(note)
+            }
+            sustainedNotes.removeAll()
+        }
+    }
+
     /// Starts `note` with a MIDI `velocity` (1...127); higher is louder.
     func noteOn(_ note: Int, velocity: Int = 100) {
         guard (0..<128).contains(note) else { return }
         let velocity = min(max(velocity, 1), 127)
+        // Re-striking a note that is still ringing on the pedal restarts it.
+        if let sustained = sustainedNotes.removeValue(forKey: note) {
+            sustained.release.cancel()
+            stopNote(note)
+        }
         if usesSampler {
             sampler.startNote(UInt8(note), withVelocity: UInt8(velocity), onChannel: 0)
         } else {
@@ -147,6 +177,29 @@ final class PianoSynth {
 
     func noteOff(_ note: Int) {
         guard (0..<128).contains(note) else { return }
+        guard isSustainOn else {
+            stopNote(note)
+            return
+        }
+        nextSustainToken += 1
+        let token = nextSustainToken
+        let release = Task { [weak self, sustainDuration] in
+            try? await Task.sleep(for: sustainDuration)
+            guard !Task.isCancelled else { return }
+            self?.releaseSustained(note, token: token)
+        }
+        sustainedNotes[note]?.release.cancel()
+        sustainedNotes[note] = (token, release)
+    }
+
+    /// Stops a note whose pedal time ran out, unless it has been struck again since.
+    private func releaseSustained(_ note: Int, token: Int) {
+        guard sustainedNotes[note]?.token == token else { return }
+        sustainedNotes.removeValue(forKey: note)
+        stopNote(note)
+    }
+
+    private func stopNote(_ note: Int) {
         if usesSampler {
             sampler.stopNote(UInt8(note), onChannel: 0)
         } else {

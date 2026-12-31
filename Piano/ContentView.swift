@@ -76,6 +76,8 @@ struct ContentView: View {
     @AppStorage("metronomeTempo") private var metronomeTempo = defaultMetronomeTempo
     @AppStorage("metronomeBeatsPerBar") private var metronomeBeatsPerBar = defaultMetronomeBeatsPerBar
     @State private var isMetronomeOn = false
+    /// Whether the sustain pedal is held down.
+    @State private var isSustainOn = false
     /// The sampled instrument the keyboard plays. Persisted between launches.
     @AppStorage(instrumentKey) private var instrument = Instrument.piano
     private static let instrumentKey = "instrument"
@@ -106,14 +108,16 @@ struct ContentView: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 8) {
+            // Spacers on both sides keep the controls centered.
             HStack {
-                Text("🎹 Piano")
-                    .font(.largeTitle.bold())
                 Spacer()
+                sustainPedal
+                    .padding(.trailing, 20)
                 if FeatureFlags.useSampledPiano {
+                    // Less padding, since the menu's own tap area already adds space around the icon.
                     instrumentMenu
-                        .padding(.trailing, 20)
+                        .padding(.trailing, 8)
                 }
                 metronomeMenu
                 Text("\(metronomeTempo)")
@@ -158,6 +162,7 @@ struct ContentView: View {
                 // Extra space so the reset button isn't hit by mistake next to the shift stepper.
                 .padding(.leading, 20)
                 .disabled(isAtDefaults)
+                Spacer()
             }
             .padding(.horizontal)
 
@@ -172,7 +177,7 @@ struct ContentView: View {
             }
             .padding(.horizontal, 8)
         }
-        .padding(.top)
+        .padding(.top, 4)
         .background(Color(white: 0.12))
         .foregroundStyle(.white)
         .onChange(of: startWhite) { releaseAll() }
@@ -194,6 +199,7 @@ struct ContentView: View {
             && metronomeTempo == Self.defaultMetronomeTempo
             && metronomeBeatsPerBar == Self.defaultMetronomeBeatsPerBar
             && !isMetronomeOn
+            && !isSustainOn
     }
 
     /// Restores the default keyboard zoom and position, and stops and resets the metronome.
@@ -201,8 +207,24 @@ struct ContentView: View {
         visibleWhiteKeys = Self.defaultVisibleWhiteKeys
         startWhite = Self.defaultStartWhite
         isMetronomeOn = false
+        isSustainOn = false
         metronomeTempo = Self.defaultMetronomeTempo
         metronomeBeatsPerBar = Self.defaultMetronomeBeatsPerBar
+    }
+
+    /// Sustain pedal: tap to turn on, tap again to turn off, so both hands stay free for playing.
+    private var sustainPedal: some View {
+        Toggle(isOn: $isSustainOn) {
+            // "Ped." is how sheet music marks the sustain pedal.
+            Text(verbatim: "Ped.")
+                .font(.system(.body, design: .serif).italic().bold())
+                .frame(minWidth: 44, minHeight: 32)
+                .contentShape(Rectangle())
+        }
+        // Button style shows a highlighted background while the pedal is on.
+        .toggleStyle(.button)
+        .onChange(of: isSustainOn) { synth.isSustainOn = isSustainOn }
+        .accessibilityLabel("Sustain Pedal")
     }
 
     /// Chooses the instrument. Shown as an icon only to keep the header compact.
@@ -217,6 +239,10 @@ struct ContentView: View {
         } label: {
             Label("Instrument", systemImage: "pianokeys")
                 .labelStyle(.iconOnly)
+                // The icon alone is a small target; expand the tappable area
+                // to Apple's recommended minimum of 44×44 points.
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .accessibilityValue(instrument.name)
     }
@@ -367,10 +393,10 @@ struct ContentView: View {
             // Black keys cast a shadow onto the white keys; a pressed key sinks,
             // so its shadow gets shorter and softer.
             .shadow(
-                color: key.isBlack ? .black.opacity(isPressed ? 0.25 : 0.5) : .clear,
-                radius: isPressed ? 1 : 3,
-                x: isPressed ? 0.5 : 1.5,
-                y: isPressed ? 1 : 4
+                color: key.isBlack ? .black.opacity(isPressed ? 0.12 : 0.25) : .clear,
+                radius: isPressed ? 1 : 2,
+                x: isPressed ? 0.5 : 1,
+                y: isPressed ? 1 : 2.5
             )
             .frame(width: width, height: height)
             .accessibilityLabel(key.name)
