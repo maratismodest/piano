@@ -30,6 +30,7 @@ FEATURES
 • Touch-sensitive keys — play soft or loud depending on where you touch
 • Multi-touch — play chords with as many fingers as you like
 • Glissando — slide a finger across the keys to play them in turn
+• Sustain pedal — let notes ring on and blend together
 • Zoom — show anywhere from one to two octaves, so keys are as wide as you need
 • Shift — move the keyboard one white key at a time, from C1 all the way to C8
 • Metronome — 40 to 208 BPM in 2/4, 3/4 or 4/4, with an accented first beat
@@ -41,11 +42,12 @@ No ads, no accounts, no in-app purchases, no tracking. Open the app and play.
 
 ## What's New in This Version (max 4000)
 
-Version 1.0.4
+Version 1.0.5
 
-• New instruments — besides the upright piano, play a classic 80s electric piano or a drawbar organ. Tap the keys icon at the top to switch.
-• Touch-sensitive keys — play softly near the top of a key and louder near its bottom edge, just like on a real piano.
-• Minor performance improvements.
+• Sustain pedal — tap "Ped." at the top to let notes ring on and blend together. Tap it again to release.
+• Cleaner layout — the controls are centered and the keyboard is bigger.
+• Black keys now have a subtle shadow.
+• The instrument button is easier to tap.
 
 ## Keywords (max 100, comma-separated, no spaces needed)
 
@@ -85,7 +87,7 @@ Upload in this order. PNG without alpha, as App Store Connect requires.
 | iPhone 6.9" | 2736 × 1260 | `Screenshots/iPhone-6.9-landscape-1.png` … `-3.png` |
 | iPad 13" | 2752 × 2064 | `Screenshots/iPad-13-landscape-1.png` … `-3.png` |
 
-1. Piano, a C major chord held.
+1. Piano, a C major chord held, sustain pedal on.
 2. The instrument menu: piano, electric piano, organ.
 3. Zoomed-in keys with the metronome on, a D major chord held.
 
