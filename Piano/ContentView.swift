@@ -19,10 +19,23 @@ struct PianoKey: Identifiable {
     let whiteIndex: Int    // index of the white key this key sits on (or to the left of, for black keys)
     var id: Int { note }
 
-    var name: String {
-        let names: [String] = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"]
-        return names[note % 12]
-    }
+    /// Note names, localized: many languages use solfège (Do, Re, Mi…) and German calls B "H".
+    private static let names: [LocalizedStringResource] = [
+        LocalizedStringResource("C", comment: "Note name: C (Do). Shown on keys and read by VoiceOver."),
+        LocalizedStringResource("C♯", comment: "Note name: C sharp (Do sharp)."),
+        LocalizedStringResource("D", comment: "Note name: D (Re)."),
+        LocalizedStringResource("D♯", comment: "Note name: D sharp (Re sharp)."),
+        LocalizedStringResource("E", comment: "Note name: E (Mi)."),
+        LocalizedStringResource("F", comment: "Note name: F (Fa)."),
+        LocalizedStringResource("F♯", comment: "Note name: F sharp (Fa sharp)."),
+        LocalizedStringResource("G", comment: "Note name: G (Sol)."),
+        LocalizedStringResource("G♯", comment: "Note name: G sharp (Sol sharp)."),
+        LocalizedStringResource("A", comment: "Note name: A (La)."),
+        LocalizedStringResource("A♯", comment: "Note name: A sharp (La sharp)."),
+        LocalizedStringResource("B", comment: "Note name: B (Si; H in German notation)."),
+    ]
+
+    var name: String { String(localized: Self.names[note % 12]) }
 
     /// Note name with octave number in scientific pitch notation, e.g. "C4".
     var fullName: String { "\(name)\(note / 12 - 1)" }
@@ -244,7 +257,7 @@ struct ContentView: View {
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(Rectangle())
         }
-        .accessibilityValue(instrument.name)
+        .accessibilityValue(Text(instrument.name))
     }
 
     /// Tap starts or stops the metronome; long press opens the time signature setting.

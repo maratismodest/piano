@@ -76,7 +76,8 @@ enum Instrument: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    var name: String {
+    /// Shown in the instrument menu; localized.
+    var name: LocalizedStringResource {
         switch self {
         case .piano: "Piano"
         case .electricPiano: "Electric Piano"
@@ -215,7 +216,7 @@ final class PianoSynth {
             try loadSoundFont(for: instrument)
             self.instrument = instrument
         } catch {
-            print("Could not load \(instrument.name), keeping \(self.instrument.name): \(error)")
+            print("Could not load \(instrument.rawValue), keeping \(self.instrument.rawValue): \(error)")
         }
     }
 

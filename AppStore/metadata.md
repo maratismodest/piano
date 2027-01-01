@@ -3,6 +3,9 @@
 Copy these fields into App Store Connect → Apps → Piano → App Store tab.
 Character limits are Apple's; counts are noted next to each field.
 
+Localized versions (ru, de-DE, fr-FR, es-ES, it, pt-BR, ja, ko, zh-Hans) are in `metadata/`.
+In App Store Connect, add each language via the language menu next to the app name, then paste its file.
+
 ## Name (max 30)
 
 Piano
