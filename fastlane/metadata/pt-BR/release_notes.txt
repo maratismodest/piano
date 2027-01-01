@@ -1,0 +1,6 @@
+Versão 1.0.5
+
+• Pedal de Sustentação: toque em "Ped." no topo para deixar as notas soando e se misturando. Toque de novo para soltar.
+• Layout mais limpo: os controles estão centralizados e o teclado ficou maior.
+• As teclas pretas agora têm uma sombra sutil.
+• O botão de instrumento ficou mais fácil de tocar.

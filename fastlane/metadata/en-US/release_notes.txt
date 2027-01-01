@@ -1,0 +1,6 @@
+Version 1.0.5
+
+• Sustain pedal — tap "Ped." at the top to let notes ring on and blend together. Tap it again to release.
+• Cleaner layout — the controls are centered and the keyboard is bigger.
+• Black keys now have a subtle shadow.
+• The instrument button is easier to tap.

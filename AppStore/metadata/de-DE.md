@@ -2,9 +2,8 @@
 
 ## Name (max 30)
 
-Klavier
+Klavier – Einfach spielen
 
-> Falls „Klavier“ bereits vergeben ist, probiere z. B. „Klavier – Einfach spielen“ oder „Taschenklavier“.
 
 ## Subtitle (max 30)
 

@@ -1,0 +1,6 @@
+Versione 1.0.5
+
+• Pedale di risonanza: tocca «Ped.» in alto per lasciar risuonare le note e fonderle insieme. Toccalo di nuovo per rilasciarlo.
+• Layout più pulito: i controlli sono centrati e la tastiera è più grande.
+• I tasti neri ora hanno un'ombra leggera.
+• Il pulsante dello strumento è più facile da toccare.

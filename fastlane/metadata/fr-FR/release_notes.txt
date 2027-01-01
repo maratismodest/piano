@@ -1,0 +1,6 @@
+Version 1.0.5
+
+• Pédale forte — touchez « Ped. » en haut de l’écran pour laisser les notes résonner et se fondre les unes dans les autres. Touchez-le à nouveau pour la relâcher.
+• Interface épurée — les commandes sont centrées et le clavier est plus grand.
+• Les touches noires ont désormais une ombre discrète.
+• Le bouton de l’instrument est plus facile à toucher.

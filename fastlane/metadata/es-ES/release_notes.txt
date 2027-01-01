@@ -1,0 +1,6 @@
+Versión 1.0.5
+
+• Pedal de resonancia: toca «Ped.» en la parte superior para que las notas sigan sonando y se mezclen. Vuelve a tocarlo para soltarlo.
+• Diseño más limpio: los controles están centrados y el teclado es más grande.
+• Las teclas negras ahora tienen una sombra sutil.
+• El botón de instrumento es más fácil de pulsar.

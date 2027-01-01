@@ -1,0 +1,19 @@
+Piano es un teclado sencillo y bonito para tu iPhone y tu iPad.
+
+Cada nota está grabada de un piano vertical Kawai real, así que suena a instrumento, no a tono de llamada. Si te apetece otro color, cambia a un piano eléctrico clásico de los 80 o a un órgano de registros.
+
+FUNCIONES
+• Sonido de piano real: muestreado de un piano vertical acústico
+• Tres instrumentos: piano vertical, piano eléctrico y órgano
+• Teclas sensibles al tacto: toca suave o fuerte según dónde pulses
+• Multitáctil: toca acordes con todos los dedos que quieras
+• Glissando: desliza un dedo por las teclas para tocarlas una tras otra
+• Pedal de resonancia: deja que las notas sigan sonando y se mezclen
+• Zoom: muestra de una a dos octavas, para que las teclas sean tan anchas como necesites
+• Desplazamiento: mueve el teclado de tecla blanca en tecla blanca, desde Do1 hasta Do8
+• Metrónomo: de 40 a 208 BPM en 2/4, 3/4 o 4/4, con el primer tiempo acentuado
+• Recuerda tu instrumento, el zoom, la posición y el tempo entre sesiones
+• Funciona sin conexión
+
+SIN DISTRACCIONES
+Sin anuncios, sin cuentas, sin compras dentro de la app y sin rastreo. Abre la app y toca.

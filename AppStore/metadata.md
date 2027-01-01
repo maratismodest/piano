@@ -8,10 +8,10 @@ In App Store Connect, add each language via the language menu next to the app na
 
 ## Name (max 30)
 
-Piano
+Piano Free App
 
-> "Piano" alone may already be taken on the App Store. If App Store Connect rejects it,
-> try e.g. "Piano — Simple Keys" or "Pocket Upright Piano".
+> The short localized names ("Piano", "Пианино", "Klavier"…) are all taken, so every
+> language uses a longer name; see `metadata/`.
 
 ## Subtitle (max 30)
 

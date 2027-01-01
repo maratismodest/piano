@@ -2,9 +2,8 @@
 
 ## Name (max 30)
 
-Piano
+Piano: teclas sencillas
 
-> Si «Piano» ya está ocupado en el App Store, prueba, por ejemplo, «Piano: teclas sencillas» o «Piano vertical de bolsillo».
 
 ## Subtitle (max 30)
 

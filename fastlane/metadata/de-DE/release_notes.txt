@@ -1,0 +1,6 @@
+Version 1.0.5
+
+• Haltepedal – tippe oben auf „Ped.“, damit Töne weiterklingen und ineinanderfließen. Tippe erneut darauf, um es zu lösen.
+• Aufgeräumteres Layout – die Bedienelemente sind zentriert und die Tastatur ist größer.
+• Schwarze Tasten haben jetzt einen dezenten Schatten.
+• Die Schaltfläche für das Instrument lässt sich leichter antippen.

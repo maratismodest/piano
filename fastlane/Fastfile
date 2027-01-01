@@ -1,0 +1,61 @@
+# App Store Connect automation for Piano.
+# The API key is read from the environment (see ~/.appstoreconnect/piano.env), never from the repo.
+default_platform(:ios)
+
+platform :ios do
+  before_all do
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV.fetch("ASC_KEY_PATH")
+    )
+  end
+
+  desc "Read-only: print the app's versions, localizations and latest builds"
+  lane :status do
+    app = Spaceship::ConnectAPI::App.find("com.maratismodest.piano")
+    UI.user_error!("App not found") unless app
+    UI.message("App: #{app.name} (id #{app.id}), primary locale #{app.primary_locale}")
+    app.get_app_store_versions.each do |v|
+      UI.message("Version #{v.version_string}: #{v.app_store_state}")
+    end
+    Spaceship::ConnectAPI::Build.all(app_id: app.id, sort: "-uploadedDate", limit: 5).each do |b|
+      UI.message("Build #{b.app_version} (#{b.version}): #{b.processing_state}")
+    end
+  end
+
+  desc "Archive the app and upload the build to App Store Connect"
+  lane :upload_build do
+    build_app(
+      project: "Piano.xcodeproj",
+      scheme: "Piano",
+      export_method: "app-store",
+      output_directory: "/tmp/piano-release",
+      xcargs: "-allowProvisioningUpdates " \
+              "-authenticationKeyPath #{ENV.fetch('ASC_KEY_PATH')} " \
+              "-authenticationKeyID #{ENV.fetch('ASC_KEY_ID')} " \
+              "-authenticationKeyIssuerID #{ENV.fetch('ASC_ISSUER_ID')}"
+    )
+    upload_to_app_store(
+      skip_metadata: true,
+      skip_screenshots: true,
+      precheck_include_in_app_purchases: false,
+      run_precheck_before_submit: false,
+      force: true
+    )
+  end
+
+  desc "Create/update the version, attach the build, upload metadata and screenshots. Does NOT submit for review."
+  lane :metadata do |options|
+    upload_to_app_store(
+      app_version: options.fetch(:version),
+      build_number: options.fetch(:build),
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      precheck_include_in_app_purchases: false,
+      force: true
+    )
+  end
+end

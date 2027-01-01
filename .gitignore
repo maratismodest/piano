@@ -15,3 +15,7 @@ android/app/build/
 android/local.properties
 *.apk
 *.aab
+# fastlane
+fastlane/report.xml
+fastlane/README.md
+fastlane/test_output/

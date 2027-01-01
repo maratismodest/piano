@@ -2,9 +2,8 @@
 
 ## Name (max 30)
 
-Piano
+Piano — Touches simples
 
-> Si le nom « Piano » est déjà pris, essayez par exemple « Piano — Touches simples » ou « Piano droit de poche ».
 
 ## Subtitle (max 30)
 

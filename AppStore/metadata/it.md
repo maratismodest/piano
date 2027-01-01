@@ -2,9 +2,8 @@
 
 ## Name (max 30)
 
-Pianoforte
+Pianoforte: tasti semplici
 
-> Se «Pianoforte» è già in uso sull'App Store, prova ad esempio «Pianoforte: tasti semplici» o «Pianoforte tascabile».
 
 ## Subtitle (max 30)
 
