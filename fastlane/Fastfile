@@ -58,4 +58,19 @@ platform :ios do
       force: true
     )
   end
+  desc "Submit an already prepared version (metadata, screenshots and build in place) for App Review"
+  lane :submit do |options|
+    upload_to_app_store(
+      app_version: options.fetch(:version),
+      build_number: options.fetch(:build),
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: true,
+      submission_information: { add_id_info_uses_idfa: false },
+      run_precheck_before_submit: false,
+      precheck_include_in_app_purchases: false,
+      force: true
+    )
+  end
 end
